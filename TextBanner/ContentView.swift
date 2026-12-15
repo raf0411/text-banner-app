@@ -1,5 +1,4 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     @State var text: String = "This is the text"

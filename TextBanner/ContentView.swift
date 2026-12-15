@@ -21,6 +21,12 @@ struct ContentView: View {
             
             if isFullScreen {
                 FullScreenView(text: $text, textColor: $textColor, isShowingExitFullScreenButton: $isShowingExitFullScreenButton, isFullScreen: $isFullScreen, isBold: $isBold, isUnderline: $isUnderline, isItalic: $isUnderline)
+                    .onAppear {
+                        UIApplication.shared.isIdleTimerDisabled = true
+                    }
+                    .onDisappear {
+                        UIApplication.shared.isIdleTimerDisabled = false
+                    }
             } else {
                 EditModeView(text: $text, textColor: $textColor, isShowingExitFullScreenButton: $isShowingExitFullScreenButton, isFullScreen: $isFullScreen, isBold: $isBold, isUnderline: $isUnderline, isItalic: $isItalic, isShowTextColors: $isShowTextColors, isShowBackgroundColors: $isShowBackgroundColors, backgroundColor: $backgroundColor, isShowingEditing: $isShowingEditing, textDraft: $textDraft)
             }

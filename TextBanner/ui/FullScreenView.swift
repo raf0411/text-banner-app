@@ -30,6 +30,7 @@ struct FullScreenView: View {
                         AppDelegate.orientationLock = .portrait
                     }, label: {
                         Image(systemName: isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                            .foregroundStyle(.black)
                     })
                     .padding()
                     .background(
